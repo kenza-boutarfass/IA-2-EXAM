@@ -1,0 +1,19 @@
+{
+  "fes_50_total": 50,
+  "fes_50_by_class": {
+    "colonne": 18,
+    "voute": 16,
+    "dome_exterieur": 8,
+    "dome_interieur": 8
+  },
+  "fes_50_strictly_fes_count": 50,
+  "fes_50_faces_masked_total": 3,
+  "ood_20_total": 20,
+  "ood_20_by_category": {
+    "zellige": 7,
+    "mouqarnas": 6,
+    "minaret": 5,
+    "bois_bronze_sculpte": 2
+  },
+  "ood_20_faces_masked_total": 2
+}
