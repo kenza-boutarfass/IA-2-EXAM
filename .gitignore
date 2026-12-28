@@ -35,6 +35,7 @@ models/**/*.bin
 models/**/*.safetensors
 models/**/*.onnx
 models/**/*.gguf
+!src/vision/assets/*.onnx
 !models/README.md
 !models/.gitkeep
 
