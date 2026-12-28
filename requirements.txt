@@ -1,0 +1,27 @@
+# Dépendances versionnées pour FèsGuide (Contrainte C9 — 100 % open-source & gratuit C1)
+# Compatible roues binaires précompilées Python >= 3.11 (y compris Python 3.14 Windows)
+
+# --- Socle configuration, validation & tests ---
+PyYAML==6.0.5
+pydantic==2.14.4
+python-dotenv==1.2.5
+numpy==2.5.5
+pytest==9.2.0
+
+# --- Deep Learning & Vision (Contrainte C3 : PyTorch obligatoire, C12 : masquage visages) ---
+torch>=2.6.0
+torchvision>=0.21.0
+Pillow>=12.0.0
+opencv-python-headless>=4.11.0.86
+scikit-learn>=1.7.0
+
+# --- RAG, Embeddings & Recherche vectorielle (C6, F6-F8) ---
+faiss-cpu>=1.11.0
+sentence-transformers>=4.1.0
+pypdf>=5.6.0
+requests>=2.32.4
+
+# --- Agent, Interface Web (Gradio, p. 1 du cahier des charges) & Génération Carnet PDF (F14-F16) ---
+gradio==6.5.0
+fastapi==0.163.2
+fpdf2>=2.8.3

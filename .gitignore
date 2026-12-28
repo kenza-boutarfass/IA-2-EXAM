@@ -1,0 +1,69 @@
+# ==============================================================================
+# FèsGuide — .gitignore (Contraintes C10, C11, C12)
+# Bloque strictement clés secrètes, poids de modèles, jeux de données bruts et caches
+# ==============================================================================
+
+# --- Secrets & Environnement (C11) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secret*
+!tests/*secret*
+!src/security/*
+
+# --- Environnements virtuels & Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# --- Poids de modèles & Adaptateurs lourds (C3, C5, L3) ---
+models/**/*.pt
+models/**/*.pth
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.onnx
+models/**/*.gguf
+!models/README.md
+!models/.gitkeep
+
+# --- Jeux de données bruts & Images (AHE, Photos Fès, OOD, Index vectoriels) ---
+# Note : les manifestes CSV/JSON légers, inventaires et jeux textuels d'évaluation restent versionnés (L4)
+data/raw/
+data/processed/images/
+data/ahe/
+data/fes_photos/images/
+data/ood_photos/images/
+data/corpus/raw_pdfs/
+data/vector_store/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+*.tar.gz
+!docs/figures/*.png
+!docs/figures/*.jpg
+
+# --- Caches Hugging Face / Torch / Streamlit / OS ---
+.cache/
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# --- Sujets PDF locaux éventuels ---
+Projet_11_FesGuide.pdf

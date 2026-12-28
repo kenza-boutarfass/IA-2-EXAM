@@ -104,7 +104,7 @@
 
 ### JOUR 1 — Socle Ingénieur & Module Vision par Ordinateur (PyTorch, Grad-CAM, OOD, Vie privée)
 
-- [ ] **Tâche 01 : Initialisation de l'architecture logicielle, reproductibilité et hygiène Git** *(Durée estimée : 1h00)*
+- [x] **Tâche 01 : Initialisation de l'architecture logicielle, reproductibilité et hygiène Git** *(Durée estimée : 1h00)*
   - **Exigences couvertes** : `C1`, `C9`, `C10`, `C11`, `L1`.
   - **Contenu** : Arborescence modulaire (`src/vision`, `src/rag`, `src/nlp`, `src/agent`, `src/tools`, `src/app`, `tests/`, `notebooks/`, `configs/`, `scripts/`), gestionnaire de configuration et de graine globale (`seed=42`), `.gitignore` bloquant clés/datasets/poids, `.env.example`, `requirements.txt` versionné, initialisation de `AI_USAGE.md`, premiers tests unitaires `pytest`.
   - **Terminé quand** : `pytest` passe au vert sur la suite d'initialisation, aucune donnée sensible/lourde n'est suivie par Git, et la graine fixe de façon déterministe PyTorch/NumPy/Python.
