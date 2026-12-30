@@ -65,6 +65,10 @@ def test_deduplication_and_monument_group_split_prevent_leakage(tmp_path: Path) 
     view_a.save(root / "column" / "medersa_bou_inania_view1.png")
     view_b.save(root / "column" / "medersa_bou_inania_view2.png")
 
+    # Vérifie que des préfixes génériques Kaggle ('train_001.png', 'train_002.png') ne fusionnent PAS tout le dataset
+    _make_textured_image(seed=88001).save(root / "vault" / "train_0001.png")
+    _make_textured_image(seed=88002).save(root / "vault" / "train_0002.png")
+
     # Ajout d'un doublon binaire exact qui doit être éliminé
     dup_bytes = (root / "column" / "img_000.png").read_bytes()
     (root / "column" / "img_000_copy.png").write_bytes(dup_bytes)
@@ -76,11 +80,12 @@ def test_deduplication_and_monument_group_split_prevent_leakage(tmp_path: Path) 
     records, stats = scan_and_deduplicate_dataset(root)
     assert stats["excluded_other_classes"] == 1
     assert stats["exact_duplicates_removed"] == 1
-    assert stats["kept_images"] == 82  # 8*10 + 2 vues monument
+    assert stats["kept_images"] == 84  # 8*10 + 2 vues monument + 2 fichiers préfixe générique train_
 
     assigned = stratified_group_split(records, train_ratio=0.70, val_ratio=0.15, test_ratio=0.15, seed=42)
     report = verify_split_integrity(assigned)
     assert report["valid"] is True
+    assert report["counts_by_split"]["val"] > 0 and report["counts_by_split"]["test"] > 0
 
     bou_inania_splits = {r.split for r in assigned if "medersa_bou_inania" in r.relative_path}
     assert len(bou_inania_splits) == 1, "Les vues d'un même monument ont fuité entre plusieurs splits !"

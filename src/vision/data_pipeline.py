@@ -128,21 +128,47 @@ def hamming_distance_hex(hex_a: str, hex_b: str) -> int:
     return xor_val.bit_count()
 
 
+GENERIC_FILENAME_PREFIXES: Set[str] = {
+    "train",
+    "test",
+    "val",
+    "valid",
+    "validation",
+    "img",
+    "image",
+    "photo",
+    "pic",
+    "picture",
+    "sample",
+    "file",
+    "data",
+    "item",
+    "ahe",
+    "raw",
+}
+
+
 def extract_monument_key(file_path: Path) -> str:
     """Extrait un identifiant de monument/série depuis le nom de fichier s'il existe (C4).
 
     Convention :
     - Si le fichier suit un motif explicite `monumentXYZ_view01.jpg` ou `fes-bou-inania-03.jpg`,
       les suffixes numériques de vue (`_01`, `-2`, `_view3`, `(1)`) sont retirés pour regrouper les vues.
-    - Si le nom est purement numérique ou générique (`00421.jpg`, `img_123.jpg`), chaque image garde
-      sa clé propre et sera regroupée par proximité visuelle `dHash`.
+    - Si le nom est purement numérique ou un préfixe générique de split/fichier (`00421.jpg`,
+      `img_123.jpg`, `train_0001.jpg`, `test_045.jpg`), chaque image garde sa clé propre et sera
+      regroupée par proximité visuelle `dHash` (`C4`).
     """
     stem = file_path.stem.lower().strip()
     if re.fullmatch(r"(?:img[_-]?)?\d+", stem):
         return f"single::{file_path.parent.name.lower()}::{stem}"
 
     stripped = re.sub(r"(?:[_-](?:view|vue|photo|shot|p)?\d+|\(\d+\))+$", "", stem)
-    if len(stripped) < 3 or re.fullmatch(r"\d+", stripped):
+    if (
+        len(stripped) < 3
+        or re.fullmatch(r"\d+", stripped)
+        or stripped in GENERIC_FILENAME_PREFIXES
+        or stripped in AHE_FOLDER_TO_FESGUIDE_CLASS
+    ):
         return f"single::{file_path.parent.name.lower()}::{stem}"
     return f"monument::{stripped}"
 
