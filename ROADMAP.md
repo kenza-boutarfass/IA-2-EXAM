@@ -157,7 +157,7 @@
 
 ### JOUR 3 — Graphe de Fès, Agent LLM Multi-Outils & Application Web Complète + Export PDF
 
-- [ ] **Tâche 10 : Fiches sourcées des 20 lieux de Fès, Outil d'Accès et Outil d'Itinéraire sur graphe** *(Durée estimée : 2h30)*
+- [x] **Tâche 10 : Fiches sourcées des 20 lieux de Fès, Outil d'Accès et Outil d'Itinéraire sur graphe** *(Durée estimée : 2h30)*
   - **Exigences couvertes** : `F12`, `F13`, `PRUD-3`, Données (20 lieux de Fès).
   - **Contenu** : Base structurée `data/places/fes_20_places.json` couvrant 20 monuments emblématiques de Fès (coordonnées locales pour calcul de graphe sans tracking utilisateur, catégorie/intérêts, durée de visite recommandée, accessibilité/pentes/escaliers, horaires et tarifs **datés et sourcés** ou explicitement marqués `« à confirmer »`, annuaire fictif/officiel de contact de guides culturels agréés) ; **Outil Accès** (avec mode simulation de panne pour tester `F12` et Scénario 2, sans jamais inventer d'horaire/tarif) ; **Outil Itinéraire** sur graphe pondéré des 20 lieux optimisant l'ordre et la durée des visites selon le budget temps, les intérêts et la vitesse de marche/mobilité (`lente`, `PMR`, `normale`).
   - **Terminé quand** : Les tests unitaires vérifient la présence des 20 lieux sourcés, la cohérence temporelle des itinéraires générés selon la mobilité, et le repli propre sur `« à confirmer »` lorsque les horaires manquent ou que l'outil d'accès est en panne.
