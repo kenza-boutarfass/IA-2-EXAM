@@ -89,23 +89,26 @@ def extract_preferences_rule_based(message: str) -> VisitPreferences:
                 duree = mins_val + (30 if ("demie" in folded or "et demi" in folded) else 0)
                 break
 
-    # 3. Intérêts
-    interest_keywords = {
-        "medersas": ("medersa", "madrasa", "ecole coranique"),
-        "architecture": ("architecture", "zellige", "colonne", "voute", "dome", "porte"),
-        "musees": ("musee", "batha", "collection"),
-        "artisanat": ("artisan", "tannerie", "cuir", "bois", "poterie"),
-        "souks": ("souk", "marche", "epice"),
-        "mosquees": ("mosquee", "sanctuaire", "quaraouiyine", "mausolee"),
-        "jardins": ("jardin", "parc", "verdure", "jnan"),
-        "histoire": ("histoire", "historique", "dynastie", "patrimoine"),
-        "patrimoine_juif": ("mellah", "synagogue", "juif", "judeo"),
-        "panoramas": ("panorama", "vue", "borj", "fort", "terrasse"),
+    # 3. Intérêts (utilisation de frontières de mots et distinction explicite marché vs verbe marcher)
+    raw_lower = message.lower()
+    interest_patterns = {
+        "medersas": (r"\bmedersas?\b", r"\bmadrasas?\b", r"\becoles?\s+coraniques?\b"),
+        "architecture": (r"\barchitecture\b", r"\bzellige\b", r"\bcolonnes?\b", r"\bvoutes?\b", r"\bdomes?\b", r"\bportes?\b"),
+        "musees": (r"\bmusees?\b", r"\bbatha\b", r"\bcollections?\b"),
+        "artisanat": (r"\bartisan(?:at|s)?\b", r"\btanneries?\b", r"\bcuir\b", r"\bbois\b", r"\bpoterie\b"),
+        "souks": (r"\bsouks?\b", r"\bepices?\b"),
+        "mosquees": (r"\bmosquees?\b", r"\bsanctuaires?\b", r"\bquaraouiyine\b", r"\bmausolees?\b"),
+        "jardins": (r"\bjardins?\b", r"\bparcs?\b", r"\bverdure\b", r"\bjnan\b"),
+        "histoire": (r"\bhistoire\b", r"\bhistoriques?\b", r"\bdynasties?\b", r"\bpatrimoine\b"),
+        "patrimoine_juif": (r"\bmellah\b", r"\bsynagogues?\b", r"\bjuifs?\b", r"\bjuives?\b", r"\bjudeo\b"),
+        "panoramas": (r"\bpanoramas?\b", r"\bpanoramiques?\b", r"\bborj\b", r"\bforts?\b", r"\bterrasses?\b"),
     }
     interets: List[str] = []
-    for cat, kws in interest_keywords.items():
-        if any(k in folded for k in kws):
+    for cat, patterns in interest_patterns.items():
+        if any(re.search(pat, folded) for pat in patterns):
             interets.append(cat)
+    if re.search(r"\bmarch[ée]s?\b", raw_lower) and "marché" in raw_lower and "souks" not in interets:
+        interets.append("souks")
 
     # 4. Mobilité
     mobilite: Optional[str] = None
