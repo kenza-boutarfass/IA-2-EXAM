@@ -1,0 +1,1682 @@
+{
+  "num_questions": 40,
+  "k": 5,
+  "recall_at_1": 0.425,
+  "recall_at_3": 0.85,
+  "recall_at_5": 0.875,
+  "mrr_at_5": 0.6133,
+  "hits_at_k": 35,
+  "misses_at_k": 5,
+  "details": [
+    {
+      "question_id": "q01",
+      "question": "En quelle année la médina de Fès a-t-elle été inscrite au patrimoine mondial de l'UNESCO ?",
+      "expected_doc_ids": [
+        "doc_00_unesco_medina_fes",
+        "doc_01_medina_fes",
+        "doc_02_histoire_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Introduction",
+          "score": 0.96939
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_01_medina_fes",
+          "section": "Introduction",
+          "score": 0.95167
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.84126
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.83778
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.8342
+        }
+      ]
+    },
+    {
+      "question_id": "q02",
+      "question": "Quelles sont les deux dates ou versions historiques évoquées pour la fondation de Fès par Idriss Ier et Idriss II ?",
+      "expected_doc_ids": [
+        "doc_02_histoire_fes",
+        "doc_18_idris_ier",
+        "doc_19_idris_ii",
+        "doc_25_idrissides"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 5,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Introduction",
+          "score": 0.96155
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Mausolées",
+          "score": 0.92208
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Histoire",
+          "score": 0.89632
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Restaurations du mausolée",
+          "score": 0.87828
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_18_idris_ier",
+          "section": "Introduction",
+          "score": 0.87241
+        }
+      ]
+    },
+    {
+      "question_id": "q03",
+      "question": "Qui a fondé la mosquée et université Al Quaraouiyine à Fès en 859 ?",
+      "expected_doc_ids": [
+        "doc_03_al_quaraouiyine",
+        "doc_17_fatima_al_fihriya"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Université Al Quaraouiyine",
+          "score": 0.97573
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "Introduction",
+          "score": 0.94349
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.88802
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Introduction",
+          "score": 0.87356
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.84406
+        }
+      ]
+    },
+    {
+      "question_id": "q04",
+      "question": "Quelle est la particularité religieuse de la médersa Bou Inania de Fès par rapport aux autres médersas ?",
+      "expected_doc_ids": [
+        "doc_04_bou_inania"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Médersas",
+          "score": 0.96618
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_04_bou_inania",
+          "section": "Introduction",
+          "score": 0.93868
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_06_seffarine",
+          "section": "Introduction",
+          "score": 0.93104
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_04_bou_inania",
+          "section": "La symbolique",
+          "score": 0.82479
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_04_bou_inania",
+          "section": "La façade et l'horloge à eau",
+          "score": 0.81121
+        }
+      ]
+    },
+    {
+      "question_id": "q05",
+      "question": "Quel sultan mérinide a fait construire la médersa Bou Inania de Fès au XIVe siècle ?",
+      "expected_doc_ids": [
+        "doc_04_bou_inania",
+        "doc_24_merinides"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_04_bou_inania",
+          "section": "La symbolique",
+          "score": 0.96359
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_04_bou_inania",
+          "section": "Introduction",
+          "score": 0.90071
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.87833
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_06_seffarine",
+          "section": "Introduction",
+          "score": 0.8524
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_04_bou_inania",
+          "section": "Décor",
+          "score": 0.84014
+        }
+      ]
+    },
+    {
+      "question_id": "q06",
+      "question": "Où se situe la médersa Attarine et pourquoi porte-t-elle ce nom ?",
+      "expected_doc_ids": [
+        "doc_05_al_attarine",
+        "doc_02_histoire_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_05_al_attarine",
+          "section": "Introduction",
+          "score": 0.96665
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.85278
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Médersas",
+          "score": 0.81894
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_12_mosquee_andalous",
+          "section": "Introduction",
+          "score": 0.76429
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_07_cherratine",
+          "section": "Introduction",
+          "score": 0.75665
+        }
+      ]
+    },
+    {
+      "question_id": "q07",
+      "question": "Quelle est la plus ancienne médersa construite par les Mérinides à Fès sur la place des dinandiers ?",
+      "expected_doc_ids": [
+        "doc_06_seffarine",
+        "doc_24_merinides"
+      ],
+      "hit_at_k": false,
+      "first_hit_rank": null,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_24_merinides",
+          "section": "Monuments",
+          "score": 0.96998
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_05_al_attarine",
+          "section": "Introduction",
+          "score": 0.89996
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_07_cherratine",
+          "section": "Introduction",
+          "score": 0.83568
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_11_palais_royal_fes",
+          "section": "Introduction",
+          "score": 0.79819
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_04_bou_inania",
+          "section": "La façade et l'horloge à eau",
+          "score": 0.77379
+        }
+      ]
+    },
+    {
+      "question_id": "q08",
+      "question": "Sous quelle dynastie et à quel siècle la médersa Cherratine a-t-elle été construite ?",
+      "expected_doc_ids": [
+        "doc_07_cherratine"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_07_cherratine",
+          "section": "Introduction",
+          "score": 0.97163
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_07_cherratine",
+          "section": "Architecture",
+          "score": 0.84953
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_05_al_attarine",
+          "section": "Introduction",
+          "score": 0.70409
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_04_bou_inania",
+          "section": "La façade et l'horloge à eau",
+          "score": 0.68859
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_04_bou_inania",
+          "section": "Introduction",
+          "score": 0.65932
+        }
+      ]
+    },
+    {
+      "question_id": "q09",
+      "question": "Quelles sont les couleurs caractéristiques des deux façades de la porte Bab Boujloud ?",
+      "expected_doc_ids": [
+        "doc_08_bab_boujloud"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.96078
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Introduction",
+          "score": 0.92127
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Architecture et décor",
+          "score": 0.9037
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Position dans la ville",
+          "score": 0.88124
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.82988
+        }
+      ]
+    },
+    {
+      "question_id": "q10",
+      "question": "En quelle année la porte monumentale actuelle de Bab Boujloud a-t-elle été construite ?",
+      "expected_doc_ids": [
+        "doc_08_bab_boujloud"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Histoire",
+          "score": 0.97175
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Introduction",
+          "score": 0.91802
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Toponymie",
+          "score": 0.9052
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.88036
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Position dans la ville",
+          "score": 0.87198
+        }
+      ]
+    },
+    {
+      "question_id": "q11",
+      "question": "Qui repose dans le mausolée de Moulay Idriss II au cœur de la médina de Fès ?",
+      "expected_doc_ids": [
+        "doc_09_moulay_idriss_ii",
+        "doc_19_idris_ii"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Introduction",
+          "score": 0.97852
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Mausolées",
+          "score": 0.87261
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Restaurations du mausolée",
+          "score": 0.86811
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Restaurations du mausolée",
+          "score": 0.84557
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Histoire",
+          "score": 0.75635
+        }
+      ]
+    },
+    {
+      "question_id": "q12",
+      "question": "Quelle était la fonction d'origine du bâtiment abritant aujourd'hui le musée du Batha ?",
+      "expected_doc_ids": [
+        "doc_10_dar_batha"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Musées",
+          "score": 0.94709
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.93074
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.9229
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Histoire",
+          "score": 0.92028
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Les lieux de retraite",
+          "score": 0.85076
+        }
+      ]
+    },
+    {
+      "question_id": "q13",
+      "question": "Dans quel quartier de Fès se situe le Palais royal (Dar al-Makhzen) et par quoi son entrée est-elle célèbre ?",
+      "expected_doc_ids": [
+        "doc_11_palais_royal_fes",
+        "doc_02_histoire_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_11_palais_royal_fes",
+          "section": "Introduction",
+          "score": 0.98003
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Position dans la ville",
+          "score": 0.95585
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Les palais de Fès",
+          "score": 0.91179
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Introduction",
+          "score": 0.71488
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_15_mellah",
+          "section": "Mellah de Fès",
+          "score": 0.7139
+        }
+      ]
+    },
+    {
+      "question_id": "q14",
+      "question": "Qui a fondé la mosquée des Andalous sur la rive droite de l'oued Fès ?",
+      "expected_doc_ids": [
+        "doc_12_mosquee_andalous",
+        "doc_17_fatima_al_fihriya"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_12_mosquee_andalous",
+          "section": "Introduction",
+          "score": 0.97938
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_01_medina_fes",
+          "section": "Histoire",
+          "score": 0.86034
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Moyen Âge",
+          "score": 0.85337
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_19_idris_ii",
+          "section": "Règne",
+          "score": 0.77764
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_14_fes_el_bali",
+          "section": "Introduction",
+          "score": 0.71663
+        }
+      ]
+    },
+    {
+      "question_id": "q15",
+      "question": "À quelle époque et par quelle dynastie le fort de Borj Nord a-t-il été édifié ?",
+      "expected_doc_ids": [
+        "doc_13_borj_nord"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_13_borj_nord",
+          "section": "Introduction",
+          "score": 0.96458
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Musées",
+          "score": 0.74603
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_22_zellige",
+          "section": "Tunisie",
+          "score": 0.72255
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_18_idris_ier",
+          "section": "Postérité",
+          "score": 0.71309
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Quelques réalisations indo-islamiques",
+          "score": 0.68694
+        }
+      ]
+    },
+    {
+      "question_id": "q16",
+      "question": "Que signifie le nom Fès el-Bali et quelle est sa caractéristique urbaine majeure ?",
+      "expected_doc_ids": [
+        "doc_14_fes_el_bali",
+        "doc_01_medina_fes",
+        "doc_00_unesco_medina_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_01_medina_fes",
+          "section": "Introduction",
+          "score": 0.96821
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Quartiers de Fès El Bali",
+          "score": 0.94019
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Démographie",
+          "score": 0.92977
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_14_fes_el_bali",
+          "section": "Introduction",
+          "score": 0.92541
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Moyen Âge",
+          "score": 0.92472
+        }
+      ]
+    },
+    {
+      "question_id": "q17",
+      "question": "Qu'est-ce qu'un mellah au Maroc et quand celui de Fès a-t-il été créé ?",
+      "expected_doc_ids": [
+        "doc_15_mellah",
+        "doc_02_histoire_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_15_mellah",
+          "section": "Introduction",
+          "score": 0.97151
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_15_mellah",
+          "section": "Étymologie",
+          "score": 0.93364
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_15_mellah",
+          "section": "Mellah de Marrakech",
+          "score": 0.89144
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_15_mellah",
+          "section": "Mellah de Mazagan / El Jadida",
+          "score": 0.8639
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_15_mellah",
+          "section": "Type de quartier",
+          "score": 0.83377
+        }
+      ]
+    },
+    {
+      "question_id": "q18",
+      "question": "À quel siècle remonte la synagogue Aben Danan dans le mellah de Fès ?",
+      "expected_doc_ids": [
+        "doc_16_synagogue_aben_danan"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Introduction",
+          "score": 0.98116
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Situation actuelle",
+          "score": 0.82814
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Intérieur",
+          "score": 0.78922
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_15_mellah",
+          "section": "Mellah de Fès",
+          "score": 0.73767
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Situation actuelle",
+          "score": 0.72491
+        }
+      ]
+    },
+    {
+      "question_id": "q19",
+      "question": "De quelle ville de Tunisie la famille de Fatima al-Fihriya était-elle originaire avant de s'installer à Fès ?",
+      "expected_doc_ids": [
+        "doc_17_fatima_al_fihriya",
+        "doc_03_al_quaraouiyine"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.96558
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Introduction",
+          "score": 0.93023
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Biographie traditionnelle",
+          "score": 0.92899
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_12_mosquee_andalous",
+          "section": "Histoire",
+          "score": 0.91183
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Arguments pour",
+          "score": 0.83978
+        }
+      ]
+    },
+    {
+      "question_id": "q20",
+      "question": "D'où venait Idris Ier avant d'arriver au Maroc et de fonder la dynastie idrisside ?",
+      "expected_doc_ids": [
+        "doc_18_idris_ier",
+        "doc_25_idrissides"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_25_idrissides",
+          "section": "Introduction",
+          "score": 0.9689
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_18_idris_ier",
+          "section": "Postérité",
+          "score": 0.92568
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_25_idrissides",
+          "section": "Origine",
+          "score": 0.85163
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_18_idris_ier",
+          "section": "Introduction",
+          "score": 0.84535
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_12_mosquee_andalous",
+          "section": "Histoire",
+          "score": 0.83599
+        }
+      ]
+    },
+    {
+      "question_id": "q21",
+      "question": "Quel rôle a joué Idris II dans le développement de la ville de Fès ?",
+      "expected_doc_ids": [
+        "doc_19_idris_ii",
+        "doc_02_histoire_fes",
+        "doc_25_idrissides"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_25_idrissides",
+          "section": "Chérifs idrissides",
+          "score": 0.95308
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_25_idrissides",
+          "section": "Expansion sous Idris II",
+          "score": 0.83864
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Introduction",
+          "score": 0.83175
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Université Al Quaraouiyine",
+          "score": 0.80879
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_19_idris_ii",
+          "section": "Règne",
+          "score": 0.80623
+        }
+      ]
+    },
+    {
+      "question_id": "q22",
+      "question": "Quelle est la définition et la fonction traditionnelle d'une médersa dans le monde islamique ?",
+      "expected_doc_ids": [
+        "doc_20_medersa"
+      ],
+      "hit_at_k": false,
+      "first_hit_rank": null,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Coupoles",
+          "score": 0.9488
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Coupoles",
+          "score": 0.92642
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Ethnonymie",
+          "score": 0.86265
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Typologie des bâtiments",
+          "score": 0.80384
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Médersas",
+          "score": 0.76872
+        }
+      ]
+    },
+    {
+      "question_id": "q23",
+      "question": "Qu'est-ce que le zellige et de quel matériau est-il fabriqué ?",
+      "expected_doc_ids": [
+        "doc_22_zellige"
+      ],
+      "hit_at_k": false,
+      "first_hit_rank": null,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Matériaux",
+          "score": 0.94465
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_22_zellige",
+          "section": "Historique",
+          "score": 0.84305
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_22_zellige",
+          "section": "Historique",
+          "score": 0.82288
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_22_zellige",
+          "section": "Maroc",
+          "score": 0.78795
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_13_borj_nord",
+          "section": "Introduction",
+          "score": 0.78038
+        }
+      ]
+    },
+    {
+      "question_id": "q24",
+      "question": "Comment appelle-t-on le décor architectural en nid d'abeilles ou stalactites appelé muqarnas ?",
+      "expected_doc_ids": [
+        "doc_23_muqarnas"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_23_muqarnas",
+          "section": "Description",
+          "score": 0.96757
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_23_muqarnas",
+          "section": "Histoire",
+          "score": 0.92533
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments architecturaux à vocation décorative",
+          "score": 0.80791
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_04_bou_inania",
+          "section": "Décor",
+          "score": 0.76629
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_23_muqarnas",
+          "section": "Histoire",
+          "score": 0.76229
+        }
+      ]
+    },
+    {
+      "question_id": "q25",
+      "question": "Quelle dynastie a fait de Fès sa capitale aux XIIIe et XIVe siècles en fondant Fès el-Jdid ?",
+      "expected_doc_ids": [
+        "doc_24_merinides",
+        "doc_02_histoire_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.96821
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.96417
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Moyen Âge",
+          "score": 0.854
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_18_idris_ier",
+          "section": "Les sources",
+          "score": 0.83242
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Démographie",
+          "score": 0.80621
+        }
+      ]
+    },
+    {
+      "question_id": "q26",
+      "question": "Pourquoi l'UNESCO considère-t-elle la médina de Fès comme d'une valeur universelle exceptionnelle ?",
+      "expected_doc_ids": [
+        "doc_00_unesco_medina_fes",
+        "doc_01_medina_fes"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.96496
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.95449
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.94823
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.94447
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.94245
+        }
+      ]
+    },
+    {
+      "question_id": "q27",
+      "question": "Quels sont les éléments architecturaux typiques d'une mosquée dans l'architecture islamique ?",
+      "expected_doc_ids": [
+        "doc_21_architecture_islamique"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments architecturaux à vocation décorative",
+          "score": 0.96856
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments architecturaux à vocation décorative",
+          "score": 0.9489
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments décoratifs",
+          "score": 0.92546
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments architecturaux à vocation décorative",
+          "score": 0.8679
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments architecturaux à vocation décorative",
+          "score": 0.84792
+        }
+      ]
+    },
+    {
+      "question_id": "q28",
+      "question": "Quels objets ou collections sont exposés dans le musée du Batha à Fès ?",
+      "expected_doc_ids": [
+        "doc_10_dar_batha"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Musées",
+          "score": 0.96291
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.95757
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.93633
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.9327
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Les palais de Fès",
+          "score": 0.70716
+        }
+      ]
+    },
+    {
+      "question_id": "q29",
+      "question": "Comment s'appelle la célèbre bibliothèque historique rattachée à l'université Al Quaraouiyine ?",
+      "expected_doc_ids": [
+        "doc_03_al_quaraouiyine"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.96903
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Université Al Quaraouiyine",
+          "score": 0.90961
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "Introduction",
+          "score": 0.89713
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Enseignement",
+          "score": 0.89076
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Université Al Quaraouiyine",
+          "score": 0.86792
+        }
+      ]
+    },
+    {
+      "question_id": "q30",
+      "question": "Quels savants célèbres ont étudié ou enseigné à l'université Al Quaraouiyine ?",
+      "expected_doc_ids": [
+        "doc_03_al_quaraouiyine"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.9545
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "Du lieu de culte au lieu d'enseignement « universel »",
+          "score": 0.9275
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "Introduction",
+          "score": 0.84666
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "L'université sous la dynastie alaouite",
+          "score": 0.81258
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "La madrasa",
+          "score": 0.80765
+        }
+      ]
+    },
+    {
+      "question_id": "q31",
+      "question": "Pourquoi le Borj Nord offre-t-il une vue panoramique et quel musée abrite-t-il ?",
+      "expected_doc_ids": [
+        "doc_13_borj_nord"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_13_borj_nord",
+          "section": "Introduction",
+          "score": 0.9618
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Tourisme",
+          "score": 0.94939
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Musées",
+          "score": 0.92719
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.66989
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_10_dar_batha",
+          "section": "Introduction",
+          "score": 0.66973
+        }
+      ]
+    },
+    {
+      "question_id": "q32",
+      "question": "Quelle est la technique traditionnelle de taille du zellige par les maâlems artisans de Fès ?",
+      "expected_doc_ids": [
+        "doc_22_zellige"
+      ],
+      "hit_at_k": false,
+      "first_hit_rank": null,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Zellige",
+          "score": 0.96987
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_22_zellige",
+          "section": "Introduction",
+          "score": 0.72261
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_22_zellige",
+          "section": "Historique",
+          "score": 0.71691
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_22_zellige",
+          "section": "Historique",
+          "score": 0.71678
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_22_zellige",
+          "section": "Historique",
+          "score": 0.704
+        }
+      ]
+    },
+    {
+      "question_id": "q33",
+      "question": "Comment les muqarnas assurent-ils la transition architecturale entre une base carrée et une coupole ?",
+      "expected_doc_ids": [
+        "doc_23_muqarnas"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 1,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_23_muqarnas",
+          "section": "Histoire",
+          "score": 0.96407
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Coupoles",
+          "score": 0.87409
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Coupoles",
+          "score": 0.77809
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_23_muqarnas",
+          "section": "Histoire",
+          "score": 0.70429
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Éléments architecturaux à vocation décorative",
+          "score": 0.67502
+        }
+      ]
+    },
+    {
+      "question_id": "q34",
+      "question": "Quelle place occupe le mausolée de Moulay Idriss II dans la vie spirituelle de Fès ?",
+      "expected_doc_ids": [
+        "doc_09_moulay_idriss_ii"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Introduction",
+          "score": 0.9812
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Mausolées",
+          "score": 0.95746
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Histoire",
+          "score": 0.91519
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Restaurations du mausolée",
+          "score": 0.88214
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_09_moulay_idriss_ii",
+          "section": "Restaurations du mausolée",
+          "score": 0.87555
+        }
+      ]
+    },
+    {
+      "question_id": "q35",
+      "question": "Quelle rivière traverse la médina de Fès et séparait historiquement la rive des Andalous et celle des Kairouanais ?",
+      "expected_doc_ids": [
+        "doc_02_histoire_fes",
+        "doc_14_fes_el_bali"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.96736
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_01_medina_fes",
+          "section": "Histoire",
+          "score": 0.94837
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Topographie",
+          "score": 0.94148
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Biographie traditionnelle",
+          "score": 0.91796
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_25_idrissides",
+          "section": "Fès : capitale et centre spirituel",
+          "score": 0.90123
+        }
+      ]
+    },
+    {
+      "question_id": "q36",
+      "question": "Quelle est la particularité architecturale du mikvé ou du toit-terrasse de la synagogue Aben Danan ?",
+      "expected_doc_ids": [
+        "doc_16_synagogue_aben_danan"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Introduction",
+          "score": 0.96091
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Situation actuelle",
+          "score": 0.90322
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Intérieur",
+          "score": 0.85917
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Situation actuelle",
+          "score": 0.76704
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_16_synagogue_aben_danan",
+          "section": "Situation actuelle",
+          "score": 0.76102
+        }
+      ]
+    },
+    {
+      "question_id": "q37",
+      "question": "Quel lien unit la porte Bab Boujloud au quartier de Fès el-Bali et à la rue Talaa Kebira ?",
+      "expected_doc_ids": [
+        "doc_08_bab_boujloud"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 2,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_02_histoire_fes",
+          "section": "Monuments",
+          "score": 0.96772
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Introduction",
+          "score": 0.95187
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Position dans la ville",
+          "score": 0.91068
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_01_medina_fes",
+          "section": "Monuments religieux",
+          "score": 0.81136
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_08_bab_boujloud",
+          "section": "Architecture et décor",
+          "score": 0.79188
+        }
+      ]
+    },
+    {
+      "question_id": "q38",
+      "question": "En quelle année la dynastie des Idrissides a-t-elle pris fin au Maroc ?",
+      "expected_doc_ids": [
+        "doc_25_idrissides"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_25_idrissides",
+          "section": "Introduction",
+          "score": 0.97149
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_24_merinides",
+          "section": "Introduction",
+          "score": 0.90964
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_25_idrissides",
+          "section": "Organisation politique",
+          "score": 0.82174
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_18_idris_ier",
+          "section": "Postérité",
+          "score": 0.82147
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_25_idrissides",
+          "section": "Chérifs idrissides",
+          "score": 0.81611
+        }
+      ]
+    },
+    {
+      "question_id": "q39",
+      "question": "Quelles grandes réalisations architecturales caractérisent le règne des Mérinides à Fès ?",
+      "expected_doc_ids": [
+        "doc_24_merinides",
+        "doc_04_bou_inania",
+        "doc_06_seffarine"
+      ],
+      "hit_at_k": false,
+      "first_hit_rank": null,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_00_unesco_medina_fes",
+          "section": "Valeur universelle exceptionnelle (UNESCO)",
+          "score": 0.95978
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_24_merinides",
+          "section": "Introduction",
+          "score": 0.92069
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "= Développements =",
+          "score": 0.90392
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Maristan et structures médicales",
+          "score": 0.85502
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_21_architecture_islamique",
+          "section": "Les lieux de retraite",
+          "score": 0.8424
+        }
+      ]
+    },
+    {
+      "question_id": "q40",
+      "question": "Que nous apprend l'historiographie moderne sur les récits et légendes entourant la fondation de la mosquée Al Quaraouiyine par Fatima al-Fihriya ?",
+      "expected_doc_ids": [
+        "doc_17_fatima_al_fihriya",
+        "doc_03_al_quaraouiyine"
+      ],
+      "hit_at_k": true,
+      "first_hit_rank": 3,
+      "retrieved_top_docs": [
+        {
+          "rank": 1,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.96198
+        },
+        {
+          "rank": 2,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.92827
+        },
+        {
+          "rank": 3,
+          "doc_id": "doc_03_al_quaraouiyine",
+          "section": "La fondation de la Quaraouiyine",
+          "score": 0.91274
+        },
+        {
+          "rank": 4,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Arguments pour",
+          "score": 0.87771
+        },
+        {
+          "rank": 5,
+          "doc_id": "doc_17_fatima_al_fihriya",
+          "section": "Introduction",
+          "score": 0.84956
+        }
+      ]
+    }
+  ],
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "num_chunks": 483,
+  "index_build_time_sec": 121.97,
+  "eval_time_sec": 3.67,
+  "avg_query_latency_ms": 91.75
+}

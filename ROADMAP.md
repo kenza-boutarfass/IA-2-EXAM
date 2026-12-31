@@ -133,7 +133,7 @@
 
 ### JOUR 2 — Corpus Historique Fès, RAG Sourcé, Prompt Engineering & Fine-Tuning QLoRA (1–3B)
 
-- [ ] **Tâche 06 : Constitution et indexation du Corpus RAG de Fès (≥ 20 documents officiels/libres) + Jeu d'évaluation Retrieval** *(Durée estimée : 2h30)*
+- [x] **Tâche 06 : Constitution et indexation du Corpus RAG de Fès (≥ 20 documents officiels/libres) + Jeu d'évaluation Retrieval** *(Durée estimée : 2h30)*
   - **Exigences couvertes** : `F6`, `C6`, `PRUD-1`, `PRUD-4`, Évaluation Recherche RAG (40 questions), `L4`.
   - **Contenu** : Collecte vérifiée d'au moins 20 documents libres de droits sur le patrimoine de Fès (rapports UNESCO Médina de Fès, Ministère de la Culture, articles archéologiques/historiques en accès libre sur Al Quaraouiyine, Bou Inania, Attarine, Nejjarine, Bab Boujloud, tanneries, fondouks, incluant explicitement des sources présentant des dates/récits divergents et légendes vs faits établis) ; création de `data/corpus/corpus_inventory.csv` (titre, organisme, date, lien, licence) ; découpage intelligent avec conservation stricte des métadonnées (`doc_id`, `titre`, `date`, `page_ou_section`) ; indexation vectorielle locale gratuite (`FAISS` ou `Chroma` + modèle d'embedding multilingue `intfloat/multilingual-e5-small` ou `paraphrase-multilingual-MiniLM`) ; rédaction des **40 questions avec passage attendu** pour évaluer le Rappel@5.
   - **Terminé quand** : L'inventaire compte ≥ 20 documents réels vérifiés et téléchargés, l'index vectoriel retourne les passages avec métadonnées complètes (`F6`), et le script de mesure calcule le Rappel@5 sur les 40 questions (objectif ≥ 0,80).
