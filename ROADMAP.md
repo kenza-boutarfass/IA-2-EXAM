@@ -178,7 +178,7 @@
   - **Contenu** : Suite d'évaluation automatisée exécutant : (a) **20 scénarios variés** incluant 5 cas d'erreur/panne d'outil ; (b) **5 demandes pièges** d'horaires/tarifs/dates non documentés pour prouver 0 hallucination ; (c) les **3 scénarios officiels de démonstration** (p. 7 du PDF) ; (d) mesure du temps de réponse moyen sur 10 demandes hors premier chargement (`C8` < 30 s).
   - **Terminé quand** : `results/agent_evaluation.json` et `results/latency_benchmark.json` sont produits avec des résultats réels vérifiables (visant ≥ 15/20 scénarios, 5/5 prudence, < 30 s de latence moyenne).
 
-- [ ] **Tâche 13 : Interface Web ( Touriste & Guide culturel ), Journal temps réel, Vie privée et Carnet de visite PDF** *(Durée estimée : 2h30)*
+- [x] **Tâche 13 : Interface Web ( Touriste & Guide culturel ), Journal temps réel, Vie privée et Carnet de visite PDF** *(Durée estimée : 2h30)*
   - **Exigences couvertes** : `F1`, `F2`, `F3`, `F6`, `F14`, `F15`, `F16`, `C12`.
   - **Contenu** : Application Web intuitive (Streamlit ou Gradio) proposant :
     - **Mode Touriste** : chargement photo (≤ 10 Mo, visages masqués automatiquement), affichage Top-3 + alerte doute + superposition **Grad-CAM**, chat avec mémoire des préférences, consultation des extraits RAG sourcés, panneau du **journal d'exécution des outils**, bouton **« Supprimer mes préférences / Réinitialiser »** (`C12`), et bouton **« Télécharger mon carnet de visite PDF »** (`F15` via `ReportLab`/`fpdf2` incluant étapes, durées, récits validés, accès et sources).
