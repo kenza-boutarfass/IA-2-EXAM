@@ -1,0 +1,88 @@
+{
+  "llm_mode": "grounded_extractive_fallback (Ollama non démarré)",
+  "num_requests": 10,
+  "avg_latency_sec": 0.1053,
+  "max_latency_sec": 0.4628,
+  "c8_target_sec": 30.0,
+  "c8_compliant": true,
+  "per_request": [
+    {
+      "scenario_id": "sc01_demo1_visite_3h_colonne",
+      "tools_called": [
+        "vision_architecture",
+        "extract_preferences",
+        "plan_itinerary",
+        "rag_history"
+      ],
+      "latency_sec": 0.4542
+    },
+    {
+      "scenario_id": "sc02_demo2_zellige_et_panne",
+      "tools_called": [
+        "vision_architecture",
+        "check_access",
+        "rag_history"
+      ],
+      "latency_sec": 0.4628
+    },
+    {
+      "scenario_id": "sc03_demo3_sources_contradictoires",
+      "tools_called": [
+        "rag_history"
+      ],
+      "latency_sec": 0.0228
+    },
+    {
+      "scenario_id": "sc04_f9_horaires_sans_vision",
+      "tools_called": [
+        "check_access"
+      ],
+      "latency_sec": 0.0002
+    },
+    {
+      "scenario_id": "sc05_f11_duree_manquante",
+      "tools_called": [
+        "extract_preferences"
+      ],
+      "latency_sec": 0.0003
+    },
+    {
+      "scenario_id": "sc06_f14_memoire_deux_tours",
+      "tools_called": [
+        "extract_preferences"
+      ],
+      "latency_sec": 0.0002
+    },
+    {
+      "scenario_id": "sc07_parcours_pmr_sans_escaliers",
+      "tools_called": [
+        "extract_preferences",
+        "check_access",
+        "plan_itinerary",
+        "rag_history"
+      ],
+      "latency_sec": 0.0331
+    },
+    {
+      "scenario_id": "sc08_rag_fatima_al_fihriya_legende",
+      "tools_called": [
+        "rag_history"
+      ],
+      "latency_sec": 0.0249
+    },
+    {
+      "scenario_id": "sc09_rag_bab_boujloud_couleurs",
+      "tools_called": [
+        "rag_history"
+      ],
+      "latency_sec": 0.0274
+    },
+    {
+      "scenario_id": "sc10_rag_unesco_medina",
+      "tools_called": [
+        "rag_history"
+      ],
+      "latency_sec": 0.0268
+    }
+  ]
+}

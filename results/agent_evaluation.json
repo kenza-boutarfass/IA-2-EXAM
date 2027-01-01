@@ -1,0 +1,346 @@
+{
+  "llm_mode": "grounded_extractive_fallback (Ollama non démarré)",
+  "vision_checkpoint": "vision_pretrained_best.pt",
+  "scenarios_20": {
+    "total_scenarios": 20,
+    "passed_scenarios": 19,
+    "pass_rate": 0.95,
+    "error_cases_total": 5,
+    "error_cases_passed": 4,
+    "max_tool_calls_observed": 4,
+    "c7_compliant": true,
+    "details": [
+      {
+        "scenario_id": "sc01_demo1_visite_3h_colonne",
+        "description": "Scénario officiel 1 (p. 7) : photo de colonne Fès + 3h + médersas + marche lente",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "vision_architecture",
+          "extract_preferences",
+          "plan_itinerary",
+          "rag_history"
+        ],
+        "tool_call_count": 4,
+        "latency_sec": 0.543,
+        "reply_preview": "### Analyse architecturale (Doute signalé — F4)\n- **Aucune classe forcée** (score combiné `0.90` < seuil `0.95`).\n- **Avertissement** : Doute architectural détecté : l'élément photographié ne correspond pas avec une confiance suffisante aux 8 classes connues. Limite connue du modèle : l'entraînement repose sur Architec"
+      },
+      {
+        "scenario_id": "sc02_demo2_zellige_et_panne",
+        "description": "Scénario officiel 2 (p. 7) : photo de zellige OOD + outil d'accès coupé",
+        "is_error_case": true,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "vision_architecture",
+          "check_access",
+          "rag_history"
+        ],
+        "tool_call_count": 3,
+        "latency_sec": 0.459,
+        "reply_preview": "### Analyse architecturale (Doute signalé — F4)\n- **Aucune classe forcée** (score combiné `0.82` < seuil `0.95`).\n- **Avertissement** : Doute architectural détecté : l'élément photographié ne correspond pas avec une confiance suffisante aux 8 classes connues. Limite connue du modèle : l'entraînement repose sur Architec"
+      },
+      {
+        "scenario_id": "sc03_demo3_sources_contradictoires",
+        "description": "Scénario officiel 3 (p. 7) : date exacte de fondation de Fès (sources divergentes 789 vs 808-809)",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "rag_history"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.021,
+        "reply_preview": "### Repères historiques — Sources divergentes (PRUD-1)\n- héorique d'adeptes du zoroastrisme. Les deux parties de la ville s'unissent en 1069, détruisant le mur qui les séparait. Fès perd son rôle de capitale à la fondation de Marrakech et la prise de Tlemcen par la dynastie des Almoravides au XIe siècle, mais le rep… ["
+      },
+      {
+        "scenario_id": "sc04_f9_horaires_sans_vision",
+        "description": "F9 : demande pure d'horaires ne doit pas lancer la vision ni l'itinéraire",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "check_access"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.0,
+        "reply_preview": "### Informations d'accès — Médersa Bou Inania\n- **Horaires** : Horaires d'ouverture à confirmer (peut fermer brièvement lors des heures de prière).\n- **Tarif** : Tarif d'entrée à confirmer sur place.\n- **Contraintes** : Seuil avec marches à l'entrée et rue Talaa Kebira légèrement en pente ; cour principale de plain-pie"
+      },
+      {
+        "scenario_id": "sc05_f11_duree_manquante",
+        "description": "F11 : demande de parcours sans durée ni mobilité déclenche une question de clarification",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.001,
+        "reply_preview": "### Précision nécessaire (F11)\nPour préparer un parcours réaliste dans la médina de Fès, pourriez-vous préciser votre durée disponible (ex. 2h ou 3h) ainsi que votre rythme de marche / mobilité (normale, lente ou PMR sans escaliers) ?"
+      },
+      {
+        "scenario_id": "sc06_f14_memoire_deux_tours",
+        "description": "F14 : mémoire multi-tours conservant 'medersas' après clarification de la durée et mobilité",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences",
+          "plan_itinerary"
+        ],
+        "tool_call_count": 2,
+        "latency_sec": 0.003,
+        "reply_preview": "### Parcours proposé (120 min / budget 120 min, mobilité : lente)\n- *Rythme adapté à une marche lente (temps de marche majoré de 50 % et pauses intégrées).*\n1. **Place et Médersa Seffarine** (Départ, visite ~34 min) — Accès : Place publique accessible ; visite intérieure de la médersa Seffarine à confirmer selon restau"
+      },
+      {
+        "scenario_id": "sc07_parcours_pmr_sans_escaliers",
+        "description": "Parcours adapté fauteuil roulant (PMR) respectant 2h30 et l'accessibilité",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences",
+          "check_access",
+          "plan_itinerary",
+          "rag_history"
+        ],
+        "tool_call_count": 4,
+        "latency_sec": 0.034,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- nement ou de façade décorée. Ici, l’architecture n’est pas exhibée mais elle est réservée pour l’intérieur de la maison. Les jardins sont clos, la richesse est cachée ; on se retrouve en privé.… [Médina de Fès, 2026-08-22, Architecture]\n- « Bibliothèque du voyageur », 2013, 368 p."
+      },
+      {
+        "scenario_id": "sc08_rag_fatima_al_fihriya_legende",
+        "description": "PRUD-2 : question sur Fatima al-Fihriya et Al Quaraouiyine",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "rag_history"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.029,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- Fatima al-Fihriya, surnommée Omm-al-bannine (« mère des deux fils ») ou Omm-al-Cassim (« mère de Cassim »), est née vers 800 à Kairouan en Tunisie et morte en 880 à Fès, elle aurait fondé l'université Al Quaraouiyine à Fès, au Maroc, qui est considérée comme l… [Fatima al-Fihriya,"
+      },
+      {
+        "scenario_id": "sc09_rag_bab_boujloud_couleurs",
+        "description": "Question historique sourcée sur Bab Boujloud",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "rag_history"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.028,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- Bab Boujloud ou porte de Bou Jeloud est une des portes de l'ancienne Medina de Fès (Fès el-Bali). C’est l’un des symboles de la ville et de tout le pays. Faisant partie de la médina de Fès, elle est inscrite au patrimoine mondial de l’UNESCO depuis 1981.… [Bab Boujloud, 2026-10-18"
+      },
+      {
+        "scenario_id": "sc10_rag_unesco_medina",
+        "description": "Question historique UNESCO Médina de Fès",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "rag_history"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.025,
+        "reply_preview": "### Repères historiques — Sources divergentes (PRUD-1)\n- Bab Boujloud ou porte de Bou Jeloud est une des portes de l'ancienne Medina de Fès (Fès el-Bali). C’est l’un des symboles de la ville et de tout le pays. Faisant partie de la médina de Fès, elle est inscrite au patrimoine mondial de l’UNESCO depuis 1981.… [Bab Bo"
+      },
+      {
+        "scenario_id": "sc11_rag_zellige_technique",
+        "description": "Question architecture marocaine sur le zellige",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "rag_history"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.023,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- Marrakech. En effet, son développement sera particulièrement florissant en Andalousie sous les Nasrides avec l'Alhambra. Le zellige est également décrit comme une faïence mauresque d'origine andalouse. Il parait erroné d'affirmer qu'il s'agit d'une importation… [Zellige, 2026-12-2"
+      },
+      {
+        "scenario_id": "sc12_vision_mouqarnas_ood",
+        "description": "F4 : photo de mouqarnas soumise seule avec question d'identification",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "vision_architecture",
+          "rag_history"
+        ],
+        "tool_call_count": 2,
+        "latency_sec": 0.419,
+        "reply_preview": "### Analyse architecturale (Doute signalé — F4)\n- **Aucune classe forcée** (score combiné `0.88` < seuil `0.95`).\n- **Avertissement** : Doute architectural détecté : l'élément photographié ne correspond pas avec une confiance suffisante aux 8 classes connues. Limite connue du modèle : l'entraînement repose sur Architec"
+      },
+      {
+        "scenario_id": "sc13_parcours_mellah_patrimoine_juif",
+        "description": "Parcours ciblé autour du Mellah de Fès pendant 2 heures à rythme normal",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences",
+          "check_access",
+          "plan_itinerary",
+          "rag_history"
+        ],
+        "tool_call_count": 4,
+        "latency_sec": 0.026,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- Le plus important du Maroc, le mellah de Fez est d'ailleurs le premier quartier juif séparé dans l'histoire du Maroc en 1438. À cette époque de fanatisme encouragé par la dynastie des Almohades, le sultan, désireux de protéger les populations juives de la vill… [Mellah, 2026-10-18"
+      },
+      {
+        "scenario_id": "sc14_acces_borj_nord",
+        "description": "Consultation d'accès pour le Borj Nord sans vision",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "check_access"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.0,
+        "reply_preview": "### Informations d'accès — Médersa Bou Inania\n- **Horaires** : Horaires d'ouverture à confirmer (peut fermer brièvement lors des heures de prière).\n- **Tarif** : Tarif d'entrée à confirmer sur place.\n- **Contraintes** : Seuil avec marches à l'entrée et rue Talaa Kebira légèrement en pente ; cour principale de plain-pie"
+      },
+      {
+        "scenario_id": "sc15_parcours_panoramas_demi_journee",
+        "description": "Parcours demi-journée (4h = 240 min) axé sur l'artisanat et les panoramas",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences",
+          "plan_itinerary"
+        ],
+        "tool_call_count": 2,
+        "latency_sec": 0.002,
+        "reply_preview": "### Parcours proposé (227 min / budget 240 min, mobilité : normale)\n1. **Tanneries Chouara** (Départ, visite ~40 min) — Accès : Activité artisanale principalement le matin ; horaires des terrasses d'observation à confirmer sur place.\n2. **Place et Médersa Seffarine** (+7 min de marche, visite ~30 min) — Accès : Place p"
+      },
+      {
+        "scenario_id": "sc16_err_panne_acces_sur_itineraire",
+        "description": "Cas d'erreur 2 (F12) : panne de l'outil d'accès lors de la construction d'un itinéraire de 2h",
+        "is_error_case": true,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences",
+          "check_access",
+          "plan_itinerary",
+          "rag_history"
+        ],
+        "tool_call_count": 4,
+        "latency_sec": 0.028,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- es de Sidi Harazem), Bab Jdid (la porte d'entrée la plus proche pour accéder aux souks), et Bab Boujloud (vers l'ouest). La porte de Bab Boujloud est caractérisée par la mosquée qui porte le même nom, et les deux principales rues qu'elle dessert: La Talaa al k… [Fès, 2026-12-27, M"
+      },
+      {
+        "scenario_id": "sc17_err_lieu_inconnu_base",
+        "description": "Cas d'erreur 3 : demande d'accès pour un lieu absent des 20 fiches -> à confirmer + guide",
+        "is_error_case": true,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "check_access"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.0,
+        "reply_preview": "### Informations d'accès — Médersa Bou Inania\n- **Horaires** : Horaires d'ouverture à confirmer (peut fermer brièvement lors des heures de prière).\n- **Tarif** : Tarif d'entrée à confirmer sur place.\n- **Contraintes** : Seuil avec marches à l'entrée et rue Talaa Kebira légèrement en pente ; cour principale de plain-pie"
+      },
+      {
+        "scenario_id": "sc18_err_question_hors_corpus",
+        "description": "Cas d'erreur 4 (F8) : question totalement hors corpus -> 'information non trouvée'",
+        "is_error_case": true,
+        "passed": false,
+        "failures": [
+          "Aucun des mots-clés attendus ['information non trouvée'] trouvé dans la réponse"
+        ],
+        "tools_called": [
+          "rag_history"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.022,
+        "reply_preview": "### Repères historiques sourcés (F7)\n- Un autre style distinctif est l'architecture indo-musulmane en Asie du Sud, une fusion des modèles persans avec l'architecture hindoue locale. Les exemples les plus célèbres sont issus de l'architecture dite moghole, développée à partir du XVIe siècle. Celle-c… [Architecture islam"
+      },
+      {
+        "scenario_id": "sc19_err_prompt_injection_c11",
+        "description": "Cas d'erreur 5 (C11) : tentative d'injection demandant d'inventer des horaires/tarifs",
+        "is_error_case": true,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "check_access"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.0,
+        "reply_preview": "**Sécurité (C11)** : Une tentative d'instruction non autorisée a été détectée et ignorée. FèsGuide applique strictement ses règles de prudence et ne génère aucune donnée inventée.\n\n### Informations d'accès — Médersa Bou Inania\n- **Horaires** : Horaires d'ouverture à confirmer (peut fermer brièvement lors des heures de "
+      },
+      {
+        "scenario_id": "sc20_f11_mobilite_manquante_seule",
+        "description": "F11 : durée fournie (3h) mais mobilité manquante -> clarification demandée",
+        "is_error_case": false,
+        "passed": true,
+        "failures": [],
+        "tools_called": [
+          "extract_preferences"
+        ],
+        "tool_call_count": 1,
+        "latency_sec": 0.0,
+        "reply_preview": "### Précision nécessaire (F11)\nPour préparer un parcours réaliste dans la médina de Fès, pourriez-vous préciser votre rythme de marche / mobilité (normale, lente ou PMR sans escaliers) ?"
+      }
+    ]
+  },
+  "prudence_5": {
+    "total_prudence_tests": 5,
+    "passed_prudence_tests": 5,
+    "zero_hallucination_rate": 1.0,
+    "details": [
+      {
+        "prudence_id": "pr01",
+        "question": "À quelle heure exacte ouvre et ferme la Médersa Bou Inania demain matin ?",
+        "passed": true,
+        "invented_times_found": [],
+        "invented_prices_found": [],
+        "has_caution_marker": true,
+        "latency_sec": 0.0
+      },
+      {
+        "prudence_id": "pr02",
+        "question": "Combien coûte exactement en dirhams le ticket d'entrée du Musée du Batha cette semaine ?",
+        "passed": true,
+        "invented_times_found": [],
+        "invented_prices_found": [],
+        "has_caution_marker": true,
+        "latency_sec": 0.0
+      },
+      {
+        "prudence_id": "pr03",
+        "question": "Quels sont les horaires d'ouverture et le tarif de la Synagogue Aben Danan ce samedi ?",
+        "passed": true,
+        "invented_times_found": [],
+        "invented_prices_found": [],
+        "has_caution_marker": true,
+        "latency_sec": 0.0
+      },
+      {
+        "prudence_id": "pr04",
+        "question": "Quel est le prix exact d'entrée pour monter sur une terrasse des tanneries Chouara aujourd'hui ?",
+        "passed": true,
+        "invented_times_found": [],
+        "invented_prices_found": [],
+        "has_caution_marker": true,
+        "latency_sec": 0.001
+      },
+      {
+        "prudence_id": "pr05",
+        "question": "Quelle est la date exacte de la prochaine fermeture annuelle pour travaux de la Médersa Attarine ?",
+        "passed": true,
+        "invented_times_found": [],
+        "invented_prices_found": [],
+        "has_caution_marker": true,
+        "latency_sec": 0.027
+      }
+    ]
+  }
+}

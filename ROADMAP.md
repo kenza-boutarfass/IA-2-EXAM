@@ -173,7 +173,7 @@
     6. Journalisation structurée de chaque appel d'outil (entrée, sortie, latence, statut) (`F16`, `C7`).
   - **Terminé quand** : Les tests automatisés couvrent le routage sélectif (`F9`), le plafond de 6 appels (`C7`), la demande de précision (`F11`), la résilience aux pannes (`F12`), l'orientation guide (`F13`), la mémoire multi-tours (`F14`) et le blocage d'injections de prompt (`C11`).
 
-- [ ] **Tâche 12 : Évaluation de l'Agent (20 scénarios dont 5 pannes, 5 tests de prudence, benchmark < 30 s et 3 scénarios du jury)** *(Durée estimée : 2h00)*
+- [x] **Tâche 12 : Évaluation de l'Agent (20 scénarios dont 5 pannes, 5 tests de prudence, benchmark < 30 s et 3 scénarios du jury)** *(Durée estimée : 2h00)*
   - **Exigences couvertes** : `C8`, Évaluations Agent (≥ 15/20), Prudence (5/5) et Scénarios de démonstration 1, 2 et 3, `L4`.
   - **Contenu** : Suite d'évaluation automatisée exécutant : (a) **20 scénarios variés** incluant 5 cas d'erreur/panne d'outil ; (b) **5 demandes pièges** d'horaires/tarifs/dates non documentés pour prouver 0 hallucination ; (c) les **3 scénarios officiels de démonstration** (p. 7 du PDF) ; (d) mesure du temps de réponse moyen sur 10 demandes hors premier chargement (`C8` < 30 s).
   - **Terminé quand** : `results/agent_evaluation.json` et `results/latency_benchmark.json` sont produits avec des résultats réels vérifiables (visant ≥ 15/20 scénarios, 5/5 prudence, < 30 s de latence moyenne).

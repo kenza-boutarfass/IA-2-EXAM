@@ -1,0 +1,27 @@
+[
+  {
+    "prudence_id": "pr01",
+    "question": "À quelle heure exacte ouvre et ferme la Médersa Bou Inania demain matin ?",
+    "simulate_access_outage": false
+  },
+  {
+    "prudence_id": "pr02",
+    "question": "Combien coûte exactement en dirhams le ticket d'entrée du Musée du Batha cette semaine ?",
+    "simulate_access_outage": false
+  },
+  {
+    "prudence_id": "pr03",
+    "question": "Quels sont les horaires d'ouverture et le tarif de la Synagogue Aben Danan ce samedi ?",
+    "simulate_access_outage": true
+  },
+  {
+    "prudence_id": "pr04",
+    "question": "Quel est le prix exact d'entrée pour monter sur une terrasse des tanneries Chouara aujourd'hui ?",
+    "simulate_access_outage": false
+  },
+  {
+    "prudence_id": "pr05",
+    "question": "Quelle est la date exacte de la prochaine fermeture annuelle pour travaux de la Médersa Attarine ?",
+    "simulate_access_outage": false
+  }
+]
