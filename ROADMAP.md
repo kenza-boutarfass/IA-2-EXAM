@@ -162,7 +162,7 @@
   - **Contenu** : Base structurée `data/places/fes_20_places.json` couvrant 20 monuments emblématiques de Fès (coordonnées locales pour calcul de graphe sans tracking utilisateur, catégorie/intérêts, durée de visite recommandée, accessibilité/pentes/escaliers, horaires et tarifs **datés et sourcés** ou explicitement marqués `« à confirmer »`, annuaire fictif/officiel de contact de guides culturels agréés) ; **Outil Accès** (avec mode simulation de panne pour tester `F12` et Scénario 2, sans jamais inventer d'horaire/tarif) ; **Outil Itinéraire** sur graphe pondéré des 20 lieux optimisant l'ordre et la durée des visites selon le budget temps, les intérêts et la vitesse de marche/mobilité (`lente`, `PMR`, `normale`).
   - **Terminé quand** : Les tests unitaires vérifient la présence des 20 lieux sourcés, la cohérence temporelle des itinéraires générés selon la mobilité, et le repli propre sur `« à confirmer »` lorsque les horaires manquent ou que l'outil d'accès est en panne.
 
-- [ ] **Tâche 11 : Orchestrateur Agentique LLM (5 outils, budget ≤ 6 appels, mémoire, clarification, prudence, anti-injection)** *(Durée estimée : 3h30)*
+- [x] **Tâche 11 : Orchestrateur Agentique LLM (5 outils, budget ≤ 6 appels, mémoire, clarification, prudence, anti-injection)** *(Durée estimée : 3h30)*
   - **Exigences couvertes** : `F9`, `F10`, `F11`, `F12`, `F13`, `F14`, `F16`, `C7`, `C11`, `PRUD-1` à `PRUD-3`.
   - **Contenu** : Agent orchestrateur modulaire (machine à états déterministe / LangGraph + LLM local Ollama) connectant les **5 outils** (`vision_architecture`, `extract_preferences`, `rag_history`, `check_access`, `plan_itinerary`) avec :
     1. Sélection pertinente des outils (`F9`, ex. question d'horaire → `check_access` seul, sans lancer la vision).
