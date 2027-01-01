@@ -24,4 +24,5 @@ requests>=2.32.4
 # --- Agent, Interface Web (Gradio, p. 1 du cahier des charges) & Génération Carnet PDF (F14-F16) ---
 gradio==6.5.0
 fastapi==0.163.2
+pytz>=2025.1
 fpdf2>=2.8.3

@@ -98,15 +98,16 @@ def generate_visit_booklet_pdf(
     interets_list = preferences.get("interets") or []
     interets_txt = ", ".join(str(x) for x in interets_list) if interets_list else "Découverte générale"
 
-    pdf.multi_cell(
-        0,
-        5.5,
-        _to_latin1_safe(
-            f"- Lieu de départ / zone : {lieu}\n"
-            f"- Durée disponible : {duree}\n"
-            f"- Mobilité : {mob}\n"
-            f"- Centres d'intérêt : {interets_txt}"
-        ),
+    def _mc(text: str, h: float = 5.5) -> None:
+        pdf.set_x(pdf.l_margin)
+        pdf.multi_cell(pdf.epw, h, _to_latin1_safe(text), new_x="LMARGIN", new_y="NEXT")
+
+    _mc(
+        f"- Lieu de départ / zone : {lieu}\n"
+        f"- Durée disponible : {duree}\n"
+        f"- Mobilité : {mob}\n"
+        f"- Centres d'intérêt : {interets_txt}",
+        h=5.5,
     )
     pdf.ln(2)
 
@@ -117,7 +118,7 @@ def generate_visit_booklet_pdf(
         pdf.cell(0, 7, _to_latin1_safe("2. Analyse architecturale (Vision & Grad-CAM)"), new_x="LMARGIN", new_y="NEXT")
         pdf.set_font("Helvetica", "", 10)
         pdf.set_text_color(30, 30, 30)
-        pdf.multi_cell(0, 5.5, _to_latin1_safe(vision_summary))
+        _mc(vision_summary, h=5.5)
         pdf.ln(2)
 
     # 3. Étapes, durées et accès de l'itinéraire
@@ -128,42 +129,29 @@ def generate_visit_booklet_pdf(
     pdf.set_text_color(30, 30, 30)
 
     if itinerary and itinerary.get("steps"):
-        pdf.multi_cell(
-            0,
-            5.5,
-            _to_latin1_safe(
-                f"Durée totale estimée : {itinerary.get('total_duration_min')} min "
-                f"(budget : {itinerary.get('budget_min')} min, marche : {itinerary.get('total_walk_min')} min, "
-                f"visites : {itinerary.get('total_visit_min')} min, mobilité : {itinerary.get('mobility')})."
-            ),
+        _mc(
+            f"Durée totale estimée : {itinerary.get('total_duration_min')} min "
+            f"(budget : {itinerary.get('budget_min')} min, marche : {itinerary.get('total_walk_min')} min, "
+            f"visites : {itinerary.get('total_visit_min')} min, mobilité : {itinerary.get('mobility')}).",
+            h=5.5,
         )
         pdf.ln(1)
         for step in itinerary["steps"]:  # type: ignore[index]
             walk_info = "Départ" if step["walk_from_previous_min"] == 0 else f"+{step['walk_from_previous_min']} min marche"
             pdf.set_font("Helvetica", "B", 10)
-            pdf.multi_cell(
-                0,
-                5.5,
-                _to_latin1_safe(
-                    f"Étape {step['order']} : {step['place_name']} ({step['zone']}) — {walk_info} | Visite : {step['visit_duration_min']} min"
-                ),
+            _mc(
+                f"Étape {step['order']} : {step['place_name']} ({step['zone']}) — {walk_info} | Visite : {step['visit_duration_min']} min",
+                h=5.5,
             )
             pdf.set_font("Helvetica", "", 9.5)
-            pdf.multi_cell(
-                0,
-                5,
-                _to_latin1_safe(
-                    f"  Accès / Horaires : {step['access_hours_text']}\n"
-                    f"  Contraintes : {step['access_notes']} (PMR : {'Oui' if step['pmr_accessible'] else 'Non / escaliers'})"
-                ),
+            _mc(
+                f"  Accès / Horaires : {step['access_hours_text']}\n"
+                f"  Contraintes : {step['access_notes']} (PMR : {'Oui' if step['pmr_accessible'] else 'Non / escaliers'})",
+                h=5.0,
             )
             pdf.ln(1)
     else:
-        pdf.multi_cell(
-            0,
-            5.5,
-            _to_latin1_safe("Aucun itinéraire généré dans cette session (précisez votre durée et votre mobilité)."),
-        )
+        _mc("Aucun itinéraire généré dans cette session (précisez votre durée et votre mobilité).", h=5.5)
     pdf.ln(2)
 
     # 4. Récits historiques & sources
@@ -176,10 +164,10 @@ def generate_visit_booklet_pdf(
     if narratives:
         for idx, text in enumerate(narratives, start=1):
             cleaned = text.replace("###", "").replace("**", "").strip()
-            pdf.multi_cell(0, 5, _to_latin1_safe(f"[Note {idx}]\n{cleaned}"))
+            _mc(f"[Note {idx}]\n{cleaned}", h=5.0)
             pdf.ln(1.5)
     else:
-        pdf.multi_cell(0, 5, _to_latin1_safe("Aucun récit historique demandé durant cette session."))
+        _mc("Aucun récit historique demandé durant cette session.", h=5.0)
 
     if sources:
         pdf.set_font("Helvetica", "B", 10)
@@ -191,7 +179,7 @@ def generate_visit_booklet_pdf(
             url = str(src.get("url") or "")
             if cite and cite not in seen_cites:
                 seen_cites.add(cite)
-                pdf.multi_cell(0, 4.8, _to_latin1_safe(f"- {cite} ({url})"))
+                _mc(f"- {cite} ({url})", h=4.8)
         pdf.ln(2)
 
     # 5. Contact guide culturel (F13)
@@ -201,15 +189,12 @@ def generate_visit_booklet_pdf(
         pdf.cell(0, 6.5, _to_latin1_safe("5. Contact guide culturel agréé (F13)"), new_x="LMARGIN", new_y="NEXT")
         pdf.set_font("Helvetica", "", 9.5)
         pdf.set_text_color(30, 30, 30)
-        pdf.multi_cell(
-            0,
-            5,
-            _to_latin1_safe(
-                f"{guide_contact.get('name', '')}\n"
-                f"Adresse : {guide_contact.get('address', '')}\n"
-                f"Site officiel : {guide_contact.get('website', '')}\n"
-                f"Note : {guide_contact.get('note', '')}"
-            ),
+        _mc(
+            f"{guide_contact.get('name', '')}\n"
+            f"Adresse : {guide_contact.get('address', '')}\n"
+            f"Site officiel : {guide_contact.get('website', '')}\n"
+            f"Note : {guide_contact.get('note', '')}",
+            h=5.0,
         )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
