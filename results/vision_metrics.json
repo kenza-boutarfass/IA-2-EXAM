@@ -1,0 +1,828 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "cnn_scratch": {
+    "model_kind": "cnn_scratch",
+    "checkpoint": "models/vision_cnn_scratch_best.pt",
+    "calibration_on_val": {
+      "temperature": 0.84833,
+      "ood_threshold": 0.85474,
+      "target_id_recall": 0.9
+    },
+    "ahe_test": {
+      "dataset_name": "ahe_test",
+      "num_samples": 1463,
+      "classes_evaluated": [
+        "colonne",
+        "voute",
+        "dome_exterieur",
+        "dome_interieur",
+        "clocher",
+        "vitrail",
+        "arc_boutant",
+        "gargouille"
+      ],
+      "accuracy": 0.9255,
+      "f1_macro": 0.919,
+      "f1_weighted": 0.9261,
+      "per_class_f1": {
+        "colonne": 0.9366,
+        "voute": 0.9516,
+        "dome_exterieur": 0.9306,
+        "dome_interieur": 0.9462,
+        "clocher": 0.8654,
+        "vitrail": 0.9686,
+        "arc_boutant": 0.8252,
+        "gargouille": 0.9275
+      },
+      "confusion_matrix": [
+        [
+          288,
+          5,
+          2,
+          1,
+          7,
+          0,
+          3,
+          4
+        ],
+        [
+          4,
+          177,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          181,
+          0,
+          11,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          88,
+          0,
+          4,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          8,
+          0,
+          164,
+          0,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          0,
+          0,
+          0,
+          154,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          2,
+          0,
+          59,
+          3
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          11,
+          0,
+          7,
+          243
+        ]
+      ],
+      "uncertain_rate": 0.1388,
+      "errors_count": 109
+    },
+    "fes_50": {
+      "dataset_name": "fes_50",
+      "num_samples": 50,
+      "classes_evaluated": [
+        "colonne",
+        "voute",
+        "dome_exterieur",
+        "dome_interieur"
+      ],
+      "accuracy": 0.12,
+      "f1_macro": 0.1272,
+      "f1_weighted": 0.1554,
+      "per_class_f1": {
+        "colonne": 0.2857,
+        "voute": 0.1053,
+        "dome_exterieur": 0.1176,
+        "dome_interieur": 0.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          5,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          0
+        ]
+      ],
+      "uncertain_rate": 0.7,
+      "errors_count": 44
+    },
+    "ood_20": {
+      "dataset_name": "ood_20",
+      "num_samples": 20,
+      "flagged_uncertain_count": 15,
+      "detection_rate": 0.75,
+      "threshold_used": 0.85474,
+      "temperature_used": 0.84833,
+      "by_category": {
+        "zellige": {
+          "total": 7,
+          "flagged_uncertain": 5,
+          "detection_rate": 0.7143
+        },
+        "mouqarnas": {
+          "total": 6,
+          "flagged_uncertain": 5,
+          "detection_rate": 0.8333
+        },
+        "minaret": {
+          "total": 5,
+          "flagged_uncertain": 3,
+          "detection_rate": 0.6
+        },
+        "bois_bronze_sculpte": {
+          "total": 2,
+          "flagged_uncertain": 2,
+          "detection_rate": 1.0
+        }
+      },
+      "mean_combined_score": 0.653,
+      "missed_cases_count": 5
+    },
+    "europe_to_fes_f1_gap": 0.7918,
+    "sample_error_cases": [
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0007",
+        "image_rel_path": "flying_buttress/test_185.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": null,
+        "top1_class": "colonne",
+        "top1_prob": 0.8952,
+        "combined_ood_score": 0.8441,
+        "ood_threshold": 0.8547,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0013",
+        "image_rel_path": "flying_buttress/test_209.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": null,
+        "top1_class": "colonne",
+        "top1_prob": 0.5394,
+        "combined_ood_score": 0.4343,
+        "ood_threshold": 0.8547,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0018",
+        "image_rel_path": "flying_buttress/train_4119.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": null,
+        "top1_class": "dome_exterieur",
+        "top1_prob": 0.5191,
+        "combined_ood_score": 0.4201,
+        "ood_threshold": 0.8547,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0036",
+        "image_rel_path": "flying_buttress/train_4333.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": "gargouille",
+        "top1_class": "gargouille",
+        "top1_prob": 0.9077,
+        "combined_ood_score": 0.8614,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0039",
+        "image_rel_path": "flying_buttress/train_4345.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": "gargouille",
+        "top1_class": "gargouille",
+        "top1_prob": 0.9173,
+        "combined_ood_score": 0.8747,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_001",
+        "image_rel_path": "colonne/fes_001.jpg",
+        "true_label": "colonne",
+        "predicted_label": "clocher",
+        "top1_class": "clocher",
+        "top1_prob": 0.9789,
+        "combined_ood_score": 0.9632,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_002",
+        "image_rel_path": "colonne/fes_002.jpg",
+        "true_label": "colonne",
+        "predicted_label": "vitrail",
+        "top1_class": "vitrail",
+        "top1_prob": 0.9056,
+        "combined_ood_score": 0.8572,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_003",
+        "image_rel_path": "colonne/fes_003.jpg",
+        "true_label": "colonne",
+        "predicted_label": "clocher",
+        "top1_class": "clocher",
+        "top1_prob": 0.9649,
+        "combined_ood_score": 0.9417,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_005",
+        "image_rel_path": "colonne/fes_005.jpg",
+        "true_label": "colonne",
+        "predicted_label": null,
+        "top1_class": "clocher",
+        "top1_prob": 0.4754,
+        "combined_ood_score": 0.3702,
+        "ood_threshold": 0.8547,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_007",
+        "image_rel_path": "colonne/fes_007.jpg",
+        "true_label": "colonne",
+        "predicted_label": null,
+        "top1_class": "dome_exterieur",
+        "top1_prob": 0.7612,
+        "combined_ood_score": 0.6754,
+        "ood_threshold": 0.8547,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_004",
+        "image_rel_path": "zellige/ood_004.jpg",
+        "true_label": "zellige",
+        "predicted_label": "dome_exterieur",
+        "top1_class": "dome_exterieur",
+        "top1_prob": 0.925,
+        "combined_ood_score": 0.8844,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_007",
+        "image_rel_path": "zellige/ood_007.jpg",
+        "true_label": "zellige",
+        "predicted_label": "dome_interieur",
+        "top1_class": "dome_interieur",
+        "top1_prob": 0.9743,
+        "combined_ood_score": 0.9562,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_008",
+        "image_rel_path": "mouqarnas/ood_008.jpg",
+        "true_label": "mouqarnas",
+        "predicted_label": "dome_exterieur",
+        "top1_class": "dome_exterieur",
+        "top1_prob": 0.9519,
+        "combined_ood_score": 0.9221,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_015",
+        "image_rel_path": "minaret/ood_015.jpg",
+        "true_label": "minaret",
+        "predicted_label": "clocher",
+        "top1_class": "clocher",
+        "top1_prob": 0.9357,
+        "combined_ood_score": 0.9,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_016",
+        "image_rel_path": "minaret/ood_016.jpg",
+        "true_label": "minaret",
+        "predicted_label": "clocher",
+        "top1_class": "clocher",
+        "top1_prob": 0.9624,
+        "combined_ood_score": 0.938,
+        "ood_threshold": 0.8547,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      }
+    ]
+  },
+  "pretrained": {
+    "model_kind": "resnet50",
+    "checkpoint": "models/vision_pretrained_best.pt",
+    "calibration_on_val": {
+      "temperature": 0.69689,
+      "ood_threshold": 0.95,
+      "target_id_recall": 0.9
+    },
+    "ahe_test": {
+      "dataset_name": "ahe_test",
+      "num_samples": 1463,
+      "classes_evaluated": [
+        "colonne",
+        "voute",
+        "dome_exterieur",
+        "dome_interieur",
+        "clocher",
+        "vitrail",
+        "arc_boutant",
+        "gargouille"
+      ],
+      "accuracy": 0.9747,
+      "f1_macro": 0.972,
+      "f1_weighted": 0.9748,
+      "per_class_f1": {
+        "colonne": 0.9772,
+        "voute": 0.9731,
+        "dome_exterieur": 0.9823,
+        "dome_interieur": 0.9948,
+        "clocher": 0.9646,
+        "vitrail": 0.9809,
+        "arc_boutant": 0.9275,
+        "gargouille": 0.9756
+      },
+      "confusion_matrix": [
+        [
+          300,
+          3,
+          2,
+          0,
+          1,
+          0,
+          1,
+          3
+        ],
+        [
+          3,
+          181,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          194,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          96,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          177,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          0,
+          1,
+          0,
+          154,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          64,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          4,
+          260
+        ]
+      ],
+      "uncertain_rate": 0.093,
+      "errors_count": 37
+    },
+    "fes_50": {
+      "dataset_name": "fes_50",
+      "num_samples": 50,
+      "classes_evaluated": [
+        "colonne",
+        "voute",
+        "dome_exterieur",
+        "dome_interieur"
+      ],
+      "accuracy": 0.08,
+      "f1_macro": 0.0785,
+      "f1_weighted": 0.1097,
+      "per_class_f1": {
+        "colonne": 0.2308,
+        "voute": 0.0833,
+        "dome_exterieur": 0.0,
+        "dome_interieur": 0.0
+      },
+      "confusion_matrix": [
+        [
+          3,
+          5,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ]
+      ],
+      "uncertain_rate": 0.88,
+      "errors_count": 46
+    },
+    "ood_20": {
+      "dataset_name": "ood_20",
+      "num_samples": 20,
+      "flagged_uncertain_count": 14,
+      "detection_rate": 0.7,
+      "threshold_used": 0.95,
+      "temperature_used": 0.69689,
+      "by_category": {
+        "zellige": {
+          "total": 7,
+          "flagged_uncertain": 6,
+          "detection_rate": 0.8571
+        },
+        "mouqarnas": {
+          "total": 6,
+          "flagged_uncertain": 4,
+          "detection_rate": 0.6667
+        },
+        "minaret": {
+          "total": 5,
+          "flagged_uncertain": 2,
+          "detection_rate": 0.4
+        },
+        "bois_bronze_sculpte": {
+          "total": 2,
+          "flagged_uncertain": 2,
+          "detection_rate": 1.0
+        }
+      },
+      "mean_combined_score": 0.8049,
+      "missed_cases_count": 6
+    },
+    "europe_to_fes_f1_gap": 0.8935,
+    "sample_error_cases": [
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0039",
+        "image_rel_path": "flying_buttress/train_4345.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": null,
+        "top1_class": "gargouille",
+        "top1_prob": 0.8555,
+        "combined_ood_score": 0.7934,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/ahe_test_err_1_ahe_test_0039_true-arc_boutant_pred-gargouille.png"
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0046",
+        "image_rel_path": "flying_buttress/train_4389.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": null,
+        "top1_class": "dome_exterieur",
+        "top1_prob": 0.7674,
+        "combined_ood_score": 0.6928,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/ahe_test_err_2_ahe_test_0046_true-arc_boutant_pred-dome_exterieur.png"
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0061",
+        "image_rel_path": "flying_buttress/train_4474.jpg",
+        "true_label": "arc_boutant",
+        "predicted_label": null,
+        "top1_class": "clocher",
+        "top1_prob": 0.9405,
+        "combined_ood_score": 0.9088,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/ahe_test_err_3_ahe_test_0061_true-arc_boutant_pred-clocher.png"
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0087",
+        "image_rel_path": "bell_tower/test_1380.jpg",
+        "true_label": "clocher",
+        "predicted_label": null,
+        "top1_class": "arc_boutant",
+        "top1_prob": 0.5387,
+        "combined_ood_score": 0.4463,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ahe_test",
+        "image_id": "ahe_test_0094",
+        "image_rel_path": "bell_tower/train_1047.jpg",
+        "true_label": "clocher",
+        "predicted_label": null,
+        "top1_class": "arc_boutant",
+        "top1_prob": 0.5238,
+        "combined_ood_score": 0.4174,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_001",
+        "image_rel_path": "colonne/fes_001.jpg",
+        "true_label": "colonne",
+        "predicted_label": null,
+        "top1_class": "clocher",
+        "top1_prob": 0.9382,
+        "combined_ood_score": 0.9043,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/fes_50_err_1_fes_001_true-colonne_pred-clocher.png"
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_002",
+        "image_rel_path": "colonne/fes_002.jpg",
+        "true_label": "colonne",
+        "predicted_label": null,
+        "top1_class": "vitrail",
+        "top1_prob": 0.5139,
+        "combined_ood_score": 0.4097,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/fes_50_err_2_fes_002_true-colonne_pred-vitrail.png"
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_003",
+        "image_rel_path": "colonne/fes_003.jpg",
+        "true_label": "colonne",
+        "predicted_label": null,
+        "top1_class": "voute",
+        "top1_prob": 0.3893,
+        "combined_ood_score": 0.2758,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/fes_50_err_3_fes_003_true-colonne_pred-voute.png"
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_004",
+        "image_rel_path": "colonne/fes_004.jpg",
+        "true_label": "colonne",
+        "predicted_label": null,
+        "top1_class": "dome_exterieur",
+        "top1_prob": 0.7417,
+        "combined_ood_score": 0.6529,
+        "ood_threshold": 0.95,
+        "is_uncertain": true,
+        "error_type": "misclassification",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/fes_50_err_4_fes_004_true-colonne_pred-dome_exterieur.png"
+      },
+      {
+        "dataset": "fes_50",
+        "image_id": "fes_006",
+        "image_rel_path": "colonne/fes_006.jpg",
+        "true_label": "colonne",
+        "predicted_label": "voute",
+        "top1_class": "voute",
+        "top1_prob": 0.9832,
+        "combined_ood_score": 0.9705,
+        "ood_threshold": 0.95,
+        "is_uncertain": false,
+        "error_type": "misclassification",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_007",
+        "image_rel_path": "zellige/ood_007.jpg",
+        "true_label": "zellige",
+        "predicted_label": "voute",
+        "top1_class": "voute",
+        "top1_prob": 0.9738,
+        "combined_ood_score": 0.9557,
+        "ood_threshold": 0.95,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/ood_20_missed_1_ood_007_true-zellige_forced-voute.png"
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_011",
+        "image_rel_path": "mouqarnas/ood_011.jpg",
+        "true_label": "mouqarnas",
+        "predicted_label": "voute",
+        "top1_class": "voute",
+        "top1_prob": 0.9878,
+        "combined_ood_score": 0.9781,
+        "ood_threshold": 0.95,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/ood_20_missed_2_ood_011_true-mouqarnas_forced-voute.png"
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_013",
+        "image_rel_path": "mouqarnas/ood_013.jpg",
+        "true_label": "mouqarnas",
+        "predicted_label": "vitrail",
+        "top1_class": "vitrail",
+        "top1_prob": 0.9775,
+        "combined_ood_score": 0.9615,
+        "ood_threshold": 0.95,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": "/content/IA-2-EXAM/docs/figures/vision_errors/resnet50/ood_20_missed_3_ood_013_true-mouqarnas_forced-vitrail.png"
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_015",
+        "image_rel_path": "minaret/ood_015.jpg",
+        "true_label": "minaret",
+        "predicted_label": "clocher",
+        "top1_class": "clocher",
+        "top1_prob": 0.9959,
+        "combined_ood_score": 0.9919,
+        "ood_threshold": 0.95,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      },
+      {
+        "dataset": "ood_20",
+        "image_id": "ood_016",
+        "image_rel_path": "minaret/ood_016.jpg",
+        "true_label": "minaret",
+        "predicted_label": "clocher",
+        "top1_class": "clocher",
+        "top1_prob": 0.9968,
+        "combined_ood_score": 0.9935,
+        "ood_threshold": 0.95,
+        "is_uncertain": false,
+        "error_type": "ood_missed_forced_class",
+        "gradcam_figure_path": null
+      }
+    ]
+  }
+}
