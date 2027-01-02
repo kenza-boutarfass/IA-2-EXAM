@@ -189,7 +189,7 @@
 
 ### JOUR 4 — Sécurité, Reproductibilité en 5 commandes, Packaging des Livrables, Rapport (15–20 p.) & Démo
 
-- [ ] **Tâche 14 : Audit complet Qualité, Sécurité (anti-injection & secrets), Vie privée et Revue de fidélité RAG** *(Durée estimée : 1h30)*
+- [x] **Tâche 14 : Audit complet Qualité, Sécurité (anti-injection & secrets), Vie privée et Revue de fidélité RAG** *(Durée estimée : 1h30)*
   - **Exigences couvertes** : `C10`, `C11`, `C12`, Évaluation Réponses RAG.
   - **Contenu** : Consolidation de la suite `pytest` (bien au-delà des 8 tests requis par `C10`), test automatisé d'absence de clés/secrets dans tout le dépôt Git (`C11`), batterie de tests d'injection dans les messages utilisateurs et dans un document piège, vérification complète de `C12` (aucune géolocalisation, floutage actif, purge fonctionnelle), finalisation de la grille d'audit des 20 réponses RAG.
   - **Terminé quand** : 100 % de la suite `pytest` passe et le script d'audit sécurité/vie privée retourne 0 anomalie.
