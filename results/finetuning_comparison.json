@@ -1,0 +1,42 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "gpu_platform": "Kaggle GPU Tesla T4 (gratuit — C2)",
+  "trainable_params": 18464768,
+  "all_params": 1562179072,
+  "trainable_percent": 1.182,
+  "training_time_sec": 384.3,
+  "epoch_losses": [
+    {"epoch": 1, "train_loss": 2.103677, "val_loss": 0.332793, "mean_token_acc": 0.926378},
+    {"epoch": 2, "train_loss": 0.257499, "val_loss": 0.164179, "mean_token_acc": 0.956803},
+    {"epoch": 3, "train_loss": 0.138816, "val_loss": 0.123596, "mean_token_acc": 0.963785},
+    {"epoch": 4, "train_loss": 0.105041, "val_loss": 0.117912, "mean_token_acc": 0.963527}
+  ],
+  "before_few_shot": {
+    "mode_name": "base_few_shot",
+    "num_examples": 50,
+    "valid_json_count": 48,
+    "valid_json_rate": 0.96,
+    "exact_match_all_fields_rate": 0.06,
+    "field_metrics": {
+      "lieu": {"f1": 0.5067},
+      "duree": {"f1": 0.4494},
+      "interets": {"f1": 0.8488},
+      "mobilite": {"f1": 0.5185}
+    },
+    "macro_f1_4_fields": 0.5808
+  },
+  "after_qlora": {
+    "mode_name": "qlora_finetuned",
+    "num_examples": 50,
+    "valid_json_count": 48,
+    "valid_json_rate": 0.96,
+    "exact_match_all_fields_rate": 0.72,
+    "field_metrics": {
+      "lieu": {"f1": 0.9412},
+      "duree": {"f1": 0.9773},
+      "interets": {"f1": 0.9068},
+      "mobilite": {"f1": 0.9136}
+    },
+    "macro_f1_4_fields": 0.9347
+  }
+}
