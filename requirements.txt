@@ -18,6 +18,7 @@ scikit-learn>=1.7.0
 # --- RAG, Embeddings & Recherche vectorielle (C6, F6-F8) ---
 faiss-cpu>=1.11.0
 sentence-transformers>=4.1.0
+huggingface-hub>=2.4.0,<3.0
 pypdf>=5.6.0
 requests>=2.32.4
 
